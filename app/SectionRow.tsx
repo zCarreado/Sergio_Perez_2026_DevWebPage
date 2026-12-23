@@ -1,31 +1,13 @@
 import Link from "next/link";
 
-type SectionRowProps = {
-  title: string;
-  path: string;
-  text: string;
-  ready: boolean;
-};
+export type Section = { title: string; path: string; text: string; ready: boolean };
 
-export default function SectionRow({ title, path, text, ready }: SectionRowProps) {
-  const content = (
-    <>
-      <span className="block text-lg font-bold">{title}</span>
-      <span className="block text-sm text-lime-200">
-        {text}
-        {!ready && " (coming soon)"}
-      </span>
-    </>
-  );
-  const style = "pill block px-7 py-3";
-
-  return (
-    <li>
-      {ready ? (
-        <Link href={path} className={style}>{content}</Link>
-      ) : (
-        <div className={style}>{content}</div>
-      )}
-    </li>
+export default function SectionRow({ section, active }: { section: Section; active: boolean }) {
+  const style = `arrow block w-full px-6 py-2 text-left font-bold ${active ? "active" : ""}`;
+  
+  return section.ready ? (
+    <Link href={section.path} className={style}>{section.title}</Link>
+  ) : (
+    <button type="button" className={style}>{section.title}</button>
   );
 }

@@ -1,22 +1,117 @@
-/* Effects that are awkward to write as Tailwind classes */
 .console {
-  background: radial-gradient(circle at 30% 40%, #1d5200 0%, #071a00 45%, #000 100%);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  position: relative;
+  isolation: isolate;
+  background:
+  radial-gradient(ellipse at 15% 25%, #2f6b0099, transparent 45%),
+  radial-gradient(ellipse at 80% 70%, #00543a88, transparent 40%),
+  radial-gradient(ellipse at 65% 10%, #4a5c0066, transparent 35%),
+  radial-gradient(circle at 40% 50%, #1d5200, #071a00 45%, #000);
 }
+
+/* moiré: two sets of fine lines at slightly different angles */
+.console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none; /* clicks pass through */
+  background:
+    repeating-linear-gradient(0deg, #0006 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(2deg, #b6ff4a12 0 1px, transparent 1px 4px);
+}
+
+/* soft band rolling down the screen */
+.console::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent, #b6ff4a14, transparent);
+  animation: roll 7s linear infinite;
+}
+
 .orb {
-  background: radial-gradient(circle at 35% 30%, #efffc4, #8ee000 30%, #2c7000 65%, #082000);
-  box-shadow: 0 0 40px #76d300, 0 0 110px #3c8f00;
-  animation: pulse-orb 4s ease-in-out infinite;
+  overflow: hidden;
+  background: radial-gradient(circle, #3c8f00, #082000 70%);
+  box-shadow: 0 0 40px #76d300, 0 0 90px #3c8f00;
 }
+.orb-turn, .orb-plasma, .orb-flash, .orb-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.orb-plasma {
+  background: conic-gradient(transparent, #8ee000, transparent 30%, #d9ff7a, transparent 55%, #00a86b, transparent 85%);
+  filter: blur(18px);
+  animation: spin 9s linear infinite;
+}
+.orb-glass {
+  background:
+    radial-gradient(ellipse at 32% 24%, #fff 0 4%, #ffffff55 10%, transparent 24%),
+    radial-gradient(circle, transparent 50%, #061800cc 68%, #b6ff4a 100%);
+}
+.orb-flash {
+  background: radial-gradient(circle, #efffc4, #8ee000 35%, transparent 70%);
+  opacity: 0;
+  animation: flash 0.45s ease-out;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flash { from { opacity: 0.9; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-plasma, .orb-flash { animation: none; }
+}
+
 .glow { text-shadow: 0 0 18px #8ee000; }
-.pill {
-  border: 2px solid #4f9a00;
-  background: linear-gradient(#245c00cc, #0b2400cc);
+
+.arrow {
+  --shape: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 12px 50%);
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  background: #4f9a00;
+  clip-path: var(--shape);
 }
-a.pill:hover, a.pill:focus-visible {
-  outline: none;
-  border-color: #d9ff7a;
-  box-shadow: 0 0 22px #8ee000;
+.arrow::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: linear-gradient(#245c00, #0b2400);
+  clip-path: var(--shape);
 }
-@keyframes pulse-orb { 50% { transform: scale(1.04); } }
-@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+.arrow.active,
+.arrow:focus-visible { background: #d9ff7a; outline: none; }
+.arrow.active::before { background: linear-gradient(#4f9a00, #1d5200); }
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 32px;
+  bottom: 6px;
+  height: 2px;
+  background: #d9ff7a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.arrow:hover::after,
+.arrow:focus-visible::after { transform: scaleX(1); }
+
+
+@keyframes roll {
+  to { top: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console::after { display: none; }
+}
+
+/* Shrink the whole scene on small screens */
+@media (max-width: 700px) { .stage { zoom: 0.55; } }
+
