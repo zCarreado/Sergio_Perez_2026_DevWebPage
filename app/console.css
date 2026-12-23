@@ -1,0 +1,22 @@
+/* Effects that are awkward to write as Tailwind classes */
+.console {
+  background: radial-gradient(circle at 30% 40%, #1d5200 0%, #071a00 45%, #000 100%);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+.orb {
+  background: radial-gradient(circle at 35% 30%, #efffc4, #8ee000 30%, #2c7000 65%, #082000);
+  box-shadow: 0 0 40px #76d300, 0 0 110px #3c8f00;
+  animation: pulse-orb 4s ease-in-out infinite;
+}
+.glow { text-shadow: 0 0 18px #8ee000; }
+.pill {
+  border: 2px solid #4f9a00;
+  background: linear-gradient(#245c00cc, #0b2400cc);
+}
+a.pill:hover, a.pill:focus-visible {
+  outline: none;
+  border-color: #d9ff7a;
+  box-shadow: 0 0 22px #8ee000;
+}
+@keyframes pulse-orb { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
