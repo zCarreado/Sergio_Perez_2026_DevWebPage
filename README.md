@@ -12,6 +12,7 @@ First version of my personal portfolio webpage.
 
 ## Pages
 
+- **Home**: Quick review of the webpage
 - **Projects**: the projects I have built, each with a detailed write-up
 - **Skills**: what I can do
 - **Certificates**: my past formal learning
