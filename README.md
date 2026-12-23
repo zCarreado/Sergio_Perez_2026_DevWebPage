@@ -20,3 +20,9 @@ First version of my personal portfolio webpage.
 - **Website technologies**: the technologies used to build this page
 - **Personal interests**: what I like outside of work
 - **Contact**: how to reach me
+
+## Home page anotations
+
+- **Change font and pills**: Make the font Rusty or Messed up, Make the pills only a visual marker for the hover meanwile i decide what to do with them.
+- **Animate RowSections**: Use a slide navigator to controll a infinite roll of the rows.
+- **Put some noice**: Make the background less solid, put texture or smoke or a mesiest gradient.
