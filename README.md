@@ -26,3 +26,6 @@ First version of my personal portfolio webpage.
 - **Change font and pills**: Make the font Rusty or Messed up, Make the pills only a visual marker for the hover meanwile i decide what to do with them.
 - **Animate RowSections**: Use a slide navigator to controll a infinite roll of the rows.
 - **Put some noice**: Make the background less solid, put texture or smoke or a mesiest gradient.
+- **Add another carrousel**: The page feels a little empty in some places, put a carrousel with the skills i have.
+- **Visual Hyerachi**: Color palette, Bigger fonts  
+- **Idicator of navigation**: Add a icon to show the scrolling or tab navigation 
