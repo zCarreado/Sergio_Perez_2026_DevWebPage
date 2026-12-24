@@ -12,7 +12,7 @@ const SETTINGS = {
   promptX: 180,
   promptY: 70,
   step: 30,         // degrees between buttons
-  smoothness: 0.2,  // higher = faster animation
+  smoothness: 0.35,  // higher = faster animation
   wheelStep: 80,    // lower = faster wheel scrolling
   maxLead: 3,       // most steps it can queue ahead
   dragDistance: 60, // lower = faster dragging
